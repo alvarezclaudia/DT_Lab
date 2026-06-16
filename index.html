@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformación Digital · EGADE Business School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121316;        /* casi-negro EGADE */
+    --ink-2:#1b1d22;
+    --paper:#ffffff;
+    --bone:#f4f3ef;       /* off-white editorial */
+    --line:#e3e2dd;
+    --line-dk:rgba(255,255,255,.14);
+    --muted:#6c6d72;
+    --muted-d:#9a9ca4;
+    --accent:#1f4e9b;     /* azul EGADE, profundo y sobrio (uso mínimo) */
+    --accent-2:#3a6fc4;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  h1,h2,h3,h4{font-family:'Archivo',sans-serif;line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0;}
+  .eyebrow{font-family:'Archivo',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+  .eyebrow .tick{color:var(--accent);}
+
+  /* Header */
+  header.bar{background:var(--ink);position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line-dk);}
+  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .logo{display:flex;flex-direction:column;line-height:1;}
+  .logo .wordmark{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:.02em;color:#fff;}
+  .logo .school{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-d);margin-top:5px;font-weight:600;}
+  nav.links{display:flex;gap:30px;font-family:'Archivo',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+  nav.links a{color:#c9cace;transition:color .2s;}
+  nav.links a:hover{color:#fff;}
+  @media(max-width:860px){nav.links{display:none;}}
+
+  /* Hero */
+  .hero{position:relative;background:var(--ink);color:#fff;padding:96px 0 90px;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:22px 22px;opacity:.55;}
+  .hero::after{content:"";position:absolute;right:-12%;top:-30%;width:55%;height:160%;
+    background:linear-gradient(135deg,rgba(31,78,155,.30),transparent 62%);transform:rotate(8deg);}
+  .hero .wrap{position:relative;z-index:2;}
+  .hero .kicker{color:var(--accent-2);}
+  .hero h1{font-size:4rem;font-weight:900;margin:.55rem 0 .7rem;max-width:16ch;}
+  .hero .tag{font-size:1.2rem;color:#d6d7db;max-width:62ch;font-weight:400;}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:0;margin-top:38px;border-top:1px solid var(--line-dk);}
+  .hero .fact{padding:18px 30px 4px 0;margin-right:30px;border-right:1px solid var(--line-dk);}
+  .hero .fact:last-child{border-right:none;}
+  .hero .fact b{display:block;font-family:'Archivo',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;}
+  .hero .fact span{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);}
+  @media(max-width:640px){.hero h1{font-size:2.5rem;}.hero{padding:70px 0;}}
+
+  /* Sections */
+  section{padding:74px 0;border-bottom:1px solid var(--line);}
+  section.bone{background:var(--bone);}
+  section.dark{background:var(--ink);color:#fff;border-bottom:none;}
+  .sec-head{margin-bottom:34px;}
+  .sec-head h2{font-size:2.3rem;color:var(--ink);margin:.3rem 0 0;}
+  section.dark .sec-head h2{color:#fff;}
+  .sec-head .lead{color:var(--muted);max-width:760px;margin-top:14px;font-size:1.02rem;}
+  section.dark .sec-head .lead{color:#c9cace;}
+
+  /* Statement */
+  .statement{font-family:'Archivo',sans-serif;font-weight:700;font-size:1.7rem;line-height:1.3;letter-spacing:-.01em;max-width:24ch;}
+  .statement .hl{color:var(--accent-2);}
+  .split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;}
+  @media(max-width:860px){.split{grid-template-columns:1fr;gap:30px;}}
+  .rule-note{border-left:3px solid var(--accent);padding:6px 0 6px 20px;color:#41434a;}
+  section.dark .rule-note{color:#d6d7db;}
+
+  /* Change grid */
+  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .grid.c3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:860px){.grid.c3{grid-template-columns:1fr;}}
+  .cell{background:var(--paper);padding:26px 24px;}
+  section.bone .cell{background:var(--bone);}
+  .cell .no{font-family:'Archivo',sans-serif;font-weight:800;font-size:.8rem;color:var(--accent);letter-spacing:.08em;}
+  .cell h4{font-size:1.05rem;margin:8px 0 6px;}
+  .cell p{margin:0;color:var(--muted);font-size:.92rem;}
+
+  /* Modules */
+  .module{margin-bottom:14px;border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+  .module-head{background:var(--ink);color:#fff;padding:16px 26px;display:flex;align-items:baseline;gap:16px;}
+  .module-head .mno{font-family:'Archivo',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.2em;color:var(--accent-2);}
+  .module-head h3{font-size:1.2rem;font-weight:700;}
+  .session{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:24px 26px;border-top:1px solid var(--line);background:var(--paper);}
+  .session .sid{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.6rem;color:var(--ink);line-height:1;}
+  .session .sid small{display:block;font-size:.62rem;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-top:6px;}
+  .session h4{font-size:1.12rem;margin-bottom:10px;}
+  .session .meta-rows>div{font-size:.9rem;color:#41434a;margin:4px 0;}
+  .session .meta-rows b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--ink);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin-right:6px;}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{font-size:.74rem;font-weight:600;letter-spacing:.04em;color:var(--ink);border:1px solid var(--line);border-radius:40px;padding:5px 13px;background:var(--bone);}
+  .deliver{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:'Archivo',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:7px 14px;border-radius:2px;}
+  @media(max-width:560px){.session{grid-template-columns:1fr;gap:8px;}}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--paper);}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{background:var(--ink);color:#fff;font-family:'Archivo',sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;}
+  tbody tr:nth-child(even){background:var(--bone);}
+  td .w{font-family:'Archivo',sans-serif;font-weight:800;color:var(--accent);}
+  td .s{font-family:'Archivo',sans-serif;font-weight:800;color:var(--ink);}
+
+  /* Axes */
+  .axes{counter-reset:ax;display:grid;gap:0;border:1px solid var(--line);}
+  .axis{counter-increment:ax;display:flex;gap:20px;padding:22px 24px;border-bottom:1px solid var(--line);background:var(--paper);}
+  .axis:last-child{border-bottom:none;}
+  .axis::before{content:counter(ax,decimal-leading-zero);font-family:'Archivo',sans-serif;font-weight:800;font-size:1.5rem;color:var(--accent);line-height:1;min-width:46px;}
+  .axis b{font-family:'Archivo',sans-serif;}
+  .axis p{margin:4px 0 0;color:var(--muted);font-size:.92rem;}
+  .note{margin-top:20px;padding:16px 20px;background:var(--ink);color:#e8e9ec;font-size:.92rem;border-radius:2px;}
+  .note b{color:#fff;}
+
+  /* AIAS / dark section content */
+  section.dark table{background:transparent;}
+  section.dark th,section.dark td{border-bottom:1px solid var(--line-dk);color:#d6d7db;}
+  section.dark thead th{background:transparent;color:#fff;border-bottom:2px solid var(--accent-2);}
+  section.dark tbody tr:nth-child(even){background:rgba(255,255,255,.03);}
+  section.dark td .s{color:#fff;}
+  pre{background:#0c0d10;color:#cdd6e6;border:1px solid var(--line-dk);border-radius:3px;padding:20px 22px;overflow:auto;font-size:.82rem;line-height:1.75;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+  ul.clean{list-style:none;padding:0;margin:0;}
+  ul.clean li{padding:13px 0 13px 28px;border-bottom:1px solid var(--line);position:relative;color:#41434a;font-size:.95rem;}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{content:"";position:absolute;left:0;top:20px;width:11px;height:2px;background:var(--accent);}
+
+  /* Footer */
+  footer{background:var(--ink);color:#9a9ca4;padding:62px 0 40px;border:none;}
+  footer .logo{margin-bottom:26px;}
+  footer .grid-f{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start;}
+  @media(max-width:760px){footer .grid-f{grid-template-columns:1fr;gap:26px;}}
+  footer .crowns{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px;}
+  footer .crowns span{border:1px solid var(--line-dk);border-radius:3px;padding:8px 14px;font-family:'Archivo',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#c9cace;}
+  footer .addr{font-size:.84rem;line-height:1.7;}
+  footer .hash{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.04em;color:#fff;font-size:.95rem;}
+  footer small{display:block;margin-top:26px;padding-top:20px;border-top:1px solid var(--line-dk);color:#6c6d72;font-size:.76rem;}
+  .badge-draft{display:inline-block;font-family:'Archivo',sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:#fff;padding:5px 11px;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <span class="wordmark">EGADE</span>
+      <span class="school">Business School</span>
+    </div>
+    <nav class="links">
+      <a href="#programa">Programa</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#evaluacion">Evaluación</a>
+      <a href="#ia">Uso de IA</a>
+      <a href="#stack">Stack</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow kicker">Maestría · Posgrado</div>
+    <h1>Transformación Digital</h1>
+    <p class="tag">Desafía el statu quo de tu organización: del diagnóstico de fricciones al comité ejecutivo que decide si tu piloto escala.</p>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>Módulos</span></div>
+      <div class="fact"><b>8</b><span>Sesiones · 1/semana</span></div>
+      <div class="fact"><b>1</b><span>Proyecto vivo</span></div>
+      <div class="fact"><b>v2</b><span>Borrador de syllabus</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPIO RECTOR -->
+<section id="programa">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow"><span class="tick">—</span> El principio rector</div>
+        <p class="statement">Un solo <span class="hl">proyecto vivo</span> recorre las ocho semanas. No hay entregables sueltos: hay un portafolio que se construye.</p>
+      </div>
+      <div>
+        <p style="color:var(--muted);margin-top:0;">La fricción identificada en S1 se convierte en la propuesta de S2, el prototipo del Módulo 2, el caso de negocio del Módulo 3 y la decisión de escalamiento de S8.</p>
+        <p class="rule-note"><b>Regla de coherencia para incumbentes.</b> Toda solución nombra la organización real donde vive —sistemas heredados, áreas afectadas, dueños de proceso, política interna—. Donde antes se decía “MVP”, ahora conviven <b>prototipo</b> y <b>piloto interno</b>; donde se decía “Demo Day”, ahora es un <b>comité ejecutivo de inversión</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMBIOS V2 -->
+<section class="bone">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> Qué cambia en la v2</div>
+      <h2>Siete ajustes de fondo</h2>
+      <p class="lead">El rediseño reencuadra el curso para líderes de organizaciones existentes y cierra los vacíos de la versión anterior.</p>
+    </div>
+    <div class="grid c3">
+      <div class="cell"><div class="no">01 / Lecturas</div><h4>Rebalanceo Rogers / Ries</h4><p>Rogers (lente del incumbente) reaparece en viabilidad, gobernanza y despliegue. Ries se reencuadra como intraemprendimiento.</p></div>
+      <div class="cell"><div class="no">02 / Experimento</div><h4>MVP → prototipo + piloto</h4><p>El experimento ocurre dentro de la organización, con usuarios internos reales y un dueño de proceso que lo patrocina.</p></div>
+      <div class="cell"><div class="no">03 / Personas</div><h4>Gestión del cambio</h4><p>Deja de ser una sola sesión al final: se siembra desde S1 (mapa de actores) y culmina en S7.</p></div>
+      <div class="cell"><div class="no">04 / Evaluación</div><h4>Rúbricas explícitas</h4><p>Cuatro ejes con pesos por hito y reglas claras de no-liberación de nota.</p></div>
+      <div class="cell"><div class="no">05 / IA</div><h4>Política de uso de IA</h4><p>Una página: niveles de uso declarados + mini audit log en cada entregable.</p></div>
+      <div class="cell"><div class="no">06 / Tecnología</div><h4>Stack nombrado</h4><p>El Módulo 2 deja de decir “no-code/AI” en abstracto: stack por capas.</p></div>
+      <div class="cell"><div class="no">07 / Bibliografía</div><h4>Currencia del canon</h4><p>Los anclas 2016–2020 se complementan con 1 lectura/caso 2024–2025 por módulo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULOS -->
+<section id="modulos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> Estructura del programa</div>
+      <h2>Cuatro módulos · ocho sesiones</h2>
+      <p class="lead">Cada sesión combina un capítulo de Iansiti &amp; Lakhani (AudioBook) con Rogers o Ries, y un entregable que alimenta el siguiente.</p>
+    </div>
+
+    <div class="module">
+      <div class="module-head"><span class="mno">MÓDULO 1</span><h3>Disrupción ágil y descubrimiento de oportunidades</h3></div>
+      <div class="session">
+        <div class="sid">01<small>SESIÓN</small></div>
+        <div>
+          <h4>Diagnóstico y descubrimiento</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti &amp; Lakhani Cap 2 — Rethinking the Firm (AudioBook) · Rogers Cap 1–2 · BPMN Quick Reference (Bizagi)</div>
+            <div><b>Actividad</b> Mapeo de Fricciones (3 ineficiencias de un proceso real) + mapa de actores afectados</div>
+          </div>
+          <div class="chiprow"><span class="chip">Miro</span><span class="chip">Bizagi</span></div>
+          <span class="deliver">Brief de oportunidad</span>
+        </div>
+      </div>
+      <div class="session">
+        <div class="sid">02<small>SESIÓN</small></div>
+        <div>
+          <h4>Propuesta de valor y experimento mínimo (MVE)</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 3 — The AI Factory (AudioBook) · Ries Cap 4 ⚠️ (confirmar libro) · Rogers (dominio Valor)</div>
+            <div><b>Actividad</b> Presentar un MVE + definir desde ya las métricas de éxito (leading/lagging) que se usarán hasta S8</div>
+          </div>
+          <span class="deliver">Propuesta de valor + métricas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head"><span class="mno">MÓDULO 2</span><h3>Experimentación tecnológica y prototipado rápido</h3></div>
+      <div class="session">
+        <div class="sid">03<small>SESIÓN</small></div>
+        <div>
+          <h4>Arquitectura básica de soluciones digitales</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 4 — Rearchitecting the Firm (AudioBook) · Ries Cap 2 — Entrepreneurship: The Missing Function</div>
+            <div><b>Actividad</b> Bosquejo de arquitectura + stack, con mapa de qué se integra con los sistemas existentes y qué se construye nuevo</div>
+          </div>
+          <div class="chiprow"><span class="chip">Stack no-code / IA</span></div>
+          <span class="deliver">Arquitectura + plan de integración</span>
+        </div>
+      </div>
+      <div class="session">
+        <div class="sid">04<small>SESIÓN</small></div>
+        <div>
+          <h4>Prototipado e iteración</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 5 — Becoming an AI Company (AudioBook) · Ries Cap 5 — A Management System for Innovation at Scale</div>
+            <div><b>Actividad</b> Demostración del prototipo + ciclo de pruebas con 5 usuarios internos + aprendizaje validado contra las métricas de S2</div>
+          </div>
+          <span class="deliver">Prototipo + aprendizaje validado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head"><span class="mno">MÓDULO 3</span><h3>Criterios de escalabilidad y viabilidad</h3></div>
+      <div class="session">
+        <div class="sid">05<small>SESIÓN</small></div>
+        <div>
+          <h4>Viabilidad</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 6 — Strategy for a New Age (AudioBook) · Ries Cap 9 — Innovation Accounting · Rogers (Datos/Competencia) · Torrenegra (post sobre IA)</div>
+            <div><b>Actividad</b> Business Case con innovation accounting + dependencias organizacionales y de datos</div>
+          </div>
+          <span class="deliver">Business Case</span>
+        </div>
+      </div>
+      <div class="session">
+        <div class="sid">06<small>SESIÓN</small></div>
+        <div>
+          <h4>Gobernanza y pivoteo</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 8 — The Ethics of Digital Scale, Scope, and Learning (AudioBook) · Ries Cap 7 — Phase Two: Scaling Up · Rogers (Innovación)</div>
+            <div><b>Actividad</b> Mapa de riesgos (técnicos, éticos, de datos y organizacionales/políticos) + criterio de pivote/persevera</div>
+          </div>
+          <span class="deliver">Mapa de riesgos + decisión</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-head"><span class="mno">MÓDULO 4</span><h3>Despliegue y medición de impacto</h3></div>
+      <div class="session">
+        <div class="sid">07<small>SESIÓN</small></div>
+        <div>
+          <h4>Despliegue y gestión del cambio</h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 9 — The New Meta (AudioBook) · Ries Cap 8 — Phase Three: Deep Systems · Rogers (hoja de ruta de transformación)</div>
+            <div><b>Actividad</b> Plan de gestión del cambio — patrocinio ejecutivo, adopción, resistencias, capacitación, métricas de adopción</div>
+          </div>
+          <span class="deliver">Plan de gestión del cambio</span>
+        </div>
+      </div>
+      <div class="session">
+        <div class="sid">08<small>SESIÓN</small></div>
+        <div>
+          <h4>Comité ejecutivo de inversión <span style="font-family:Inter;font-weight:400;color:var(--muted);font-size:.85rem;">(antes “Demo Day”)</span></h4>
+          <div class="meta-rows">
+            <div><b>Lecturas</b> Iansiti Cap 10 — A Leadership Mandate (AudioBook)</div>
+            <div><b>Actividad</b> Pitch ejecutivo basado en evidencia ante un panel que decide financiar/escalar. Se evalúa evidencia y viabilidad organizacional, no carisma.</div>
+          </div>
+          <span class="deliver">Pitch ejecutivo final</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="bone">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> El proyecto único</div>
+      <h2>Portafolio acumulativo</h2>
+      <p class="lead">Cada pieza alimenta la siguiente. Mantenerlo en un espacio versionado (Notion / Miro / carpeta compartida) visible para docente y pares.</p>
+    </div>
+    <table>
+      <thead><tr><th>Sesión</th><th>Pieza del portafolio</th><th>Alimenta a</th></tr></thead>
+      <tbody>
+        <tr><td><span class="s">S1</span></td><td>Brief de oportunidad + mapa de actores</td><td>S2</td></tr>
+        <tr><td><span class="s">S2</span></td><td>Propuesta de valor + MVE + métricas de éxito</td><td>S4, S5</td></tr>
+        <tr><td><span class="s">S3</span></td><td>Arquitectura + stack + plan de integración</td><td>S4</td></tr>
+        <tr><td><span class="s">S4</span></td><td>Prototipo + aprendizaje validado (5 usuarios)</td><td>S5</td></tr>
+        <tr><td><span class="s">S5</span></td><td>Business Case + innovation accounting</td><td>S6, S8</td></tr>
+        <tr><td><span class="s">S6</span></td><td>Mapa de riesgos + decisión pivote/persevera</td><td>S7</td></tr>
+        <tr><td><span class="s">S7</span></td><td>Plan de gestión del cambio</td><td>S8</td></tr>
+        <tr><td><span class="s">S8</span></td><td>Pitch ejecutivo final</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EVALUACION -->
+<section id="evaluacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> Evaluación</div>
+      <h2>Pesos y rúbrica</h2>
+      <p class="lead">Cuatro hitos acumulativos más participación. La rúbrica de cuatro ejes se repite en cada hito.</p>
+    </div>
+    <table style="margin-bottom:40px;">
+      <thead><tr><th>Hito</th><th>Sesión</th><th>Peso</th></tr></thead>
+      <tbody>
+        <tr><td>H1 — Brief de oportunidad + mapa de actores</td><td>S1–S2</td><td><span class="w">15%</span></td></tr>
+        <tr><td>H2 — Prototipo + aprendizaje validado</td><td>S3–S4</td><td><span class="w">25%</span></td></tr>
+        <tr><td>H3 — Business Case + mapa de riesgos</td><td>S5–S6</td><td><span class="w">25%</span></td></tr>
+        <tr><td>H4 — Plan de cambio + pitch ejecutivo</td><td>S7–S8</td><td><span class="w">30%</span></td></tr>
+        <tr><td>Participación / peer feedback</td><td>continuo</td><td><span class="w">5%</span></td></tr>
+      </tbody>
+    </table>
+    <div class="eyebrow" style="margin-bottom:14px;"><span class="tick">—</span> Rúbrica de 4 ejes (25% c/u del hito)</div>
+    <div class="axes">
+      <div class="axis"><div><b>Evidencia y aprendizaje validado</b><p>¿Hay datos reales de usuarios o del proceso, no opiniones? ¿Las conclusiones se sostienen en lo observado?</p></div></div>
+      <div class="axis"><div><b>Viabilidad de negocio y ajuste organizacional</b><p>¿El caso es creíble? ¿Nombra dependencias con sistemas, áreas y dueños de proceso reales? ¿Es escalable en <em>esa</em> organización?</p></div></div>
+      <div class="axis"><div><b>Calidad técnica y de ejecución</b><p>Rigor del entregable: arquitectura coherente, prototipo funcional, números defendibles, plan accionable.</p></div></div>
+      <div class="axis"><div><b>Trazabilidad humana + uso declarado de IA</b><p>Decisiones del estudiante explícitas; mini audit log de uso de IA. La nota del hito no se libera sin esta declaración.</p></div></div>
+    </div>
+    <div class="note"><b>Reglas de no-liberación.</b> Sin declaración de uso de IA → el hito no se evalúa. Una solución sin contexto organizacional real → se devuelve para corrección antes de calificar.</div>
+  </div>
+</section>
+
+<!-- POLITICA IA -->
+<section id="ia" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--accent-2);"><span class="tick" style="color:var(--accent-2);">—</span> Política de uso de IA · una página</div>
+      <h2>Declaración + verificación + decisión humana auditable</h2>
+      <p class="lead">Este es un curso sobre competir en la era de la IA: los estudiantes deben usarla, y con criterio. Se declara un nivel de uso por entregable.</p>
+    </div>
+    <table>
+      <thead><tr><th>Nivel</th><th>Uso</th><th>Ejemplo en el curso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="s">1 · Sin IA</span></td><td>Trabajo sin asistencia</td><td>Pitch ejecutivo en vivo (S8)</td></tr>
+        <tr><td><span class="s">2 · Planeación</span></td><td>IA propone estructura; tú decides</td><td>Esqueleto del Business Case</td></tr>
+        <tr><td><span class="s">3 · Colaboración</span></td><td>IA es interlocutor crítico; tú eres autor</td><td>Refinar propuesta de valor, criticar el mapa de riesgos</td></tr>
+        <tr><td><span class="s">4 · Soporte operativo</span></td><td>IA ejecuta tareas bajo tu dirección</td><td>Prototipado no-code, generación de flujos/código</td></tr>
+        <tr><td><span class="s">5 · IA como objeto</span></td><td>La IA es insumo del propio producto</td><td>Función de IA dentro de la solución</td></tr>
+      </tbody>
+    </table>
+    <div class="eyebrow" style="color:var(--accent-2);margin:30px 0 12px;"><span class="tick" style="color:var(--accent-2);">—</span> Mini audit log (anexar a cada hito)</div>
+<pre><code>- Entregable y nivel de uso de IA declarado:
+- Herramientas usadas (modelos/apps + versión):
+- Qué propuso la IA que ACEPTÉ:
+- Qué propuso la IA que RECHACÉ y por qué:
+- Qué verifiqué contra fuente/dato real:
+- Decisión final que es mía:
+- Firma:</code></pre>
+    <p style="color:#c9cace;font-size:.92rem;margin-top:20px;"><b style="color:#fff;">Reglas duras.</b> Toda cifra, dato de mercado o cita generada por IA se verifica antes de usarse. El pitch de S8 es sin IA en tiempo real. Declarar el uso nunca penaliza; ocultarlo o no poder defender lo entregado, sí.</p>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> Stack tecnológico · Módulo 2</div>
+      <h2>Herramientas recomendadas</h2>
+      <p class="lead">Fijar el stack evita que la sesión más operativa se vaya en instalar herramientas. Elegir una opción por capa.</p>
+    </div>
+    <table>
+      <thead><tr><th>Capa</th><th>Opciones</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><span class="s">Modelado de proceso</span></td><td>Bizagi (BPMN) · Miro</td><td>Diagramar el proceso actual y el rediseñado</td></tr>
+        <tr><td><span class="s">Prototipo de interfaz</span></td><td>Figma · v0 · Lovable</td><td>Bosquejar la experiencia de la solución</td></tr>
+        <tr><td><span class="s">App / datos no-code</span></td><td>Airtable · Glide · Bubble</td><td>Construir el prototipo funcional</td></tr>
+        <tr><td><span class="s">Automatización / agentes</span></td><td>Zapier · Make · GPTs / Claude Projects</td><td>Conectar pasos, automatizar el flujo</td></tr>
+        <tr><td><span class="s">IA generativa</span></td><td>ChatGPT · Claude · Gemini</td><td>Copiloto de construcción y contenido</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="background:var(--bone);color:#41434a;"><b style="color:var(--ink);">Regla.</b> El prototipo debe poder demostrarse a 5 usuarios internos en S4 sin que el estudiante escriba código de producción.</div>
+  </div>
+</section>
+
+<!-- PENDIENTES -->
+<section class="bone">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="tick">—</span> Pendientes de decisión</div>
+      <h2>Para cerrar el v2</h2>
+    </div>
+    <ul class="clean">
+      <li>Confirmar el/los libro(s) de Ries y los capítulos exactos (ver ⚠️ en S2: posible mezcla <em>Lean Startup</em> / <em>Startup Way</em>).</li>
+      <li>Lecturas de currencia 2024–2025 (1 por módulo): p. ej. Rogers 2023 <em>The Digital Transformation Roadmap</em> para M3–M4; un caso de IA generativa en incumbente para M2.</li>
+      <li>Panel de S8: ¿invitados externos (ejecutivos reales) o solo docente + pares?</li>
+      <li>Portafolio: elegir el espacio único de versionado.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <span class="wordmark">EGADE</span>
+      <span class="school">Business School</span>
+    </div>
+    <div class="grid-f">
+      <div>
+        <div class="eyebrow" style="color:var(--muted-d);margin-bottom:10px;">Acreditaciones</div>
+        <div class="crowns"><span>AMBA</span><span>AACSB</span><span>EQUIS</span></div>
+        <p style="max-width:54ch;margin:0;color:#9a9ca4;font-size:.9rem;">Transformación Digital · Maestría · Borrador de syllabus v2 para revisión.</p>
+        <p style="margin-top:14px;"><span class="badge-draft">Documento de trabajo</span></p>
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--muted-d);margin-bottom:10px;">Conecta con</div>
+        <p class="hash">#EGADE</p>
+        <p class="addr">Rufino Tamayo y Av. Eugenio Garza Lagüera,<br>Valle Oriente, 66269 San Pedro Garza García, N.L.</p>
+      </div>
+    </div>
+    <small>Diseño inspirado en la identidad visual de EGADE Business School. No es material oficial publicado por la escuela; pieza académica de trabajo.</small>
+  </div>
+</footer>
+
+</body>
+</html>
